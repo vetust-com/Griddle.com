@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIDDLE — Asian Comfort Food Done Right</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        griddle: {
+                            red: '#C41E3A',
+                            redDark: '#9A1831',
+                            redLight: '#E85A6B',
+                            black: '#0A0A0A',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            border: '#2A2A2A',
+                            muted: '#888888',
+                            cream: '#F5F0E8',
+                            gold: '#D4A853'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Bebas Neue', 'sans-serif'],
+                        body: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --fg: #FFFFFF;
+            --muted: #888888;
+            --accent: #C41E3A;
+            --accent-light: #E85A6B;
+            --card: #1A1A1A;
+            --border: #2A2A2A;
+            --cream: #F5F0E8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        /* Hero Background */
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #C41E3A 0%, #9A1831 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(196, 30, 58, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Card styles */
+        .food-card {
+            background: linear-gradient(180deg, #1A1A1A 0%, #151515 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(196, 30, 58, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(196, 30, 58, 0.1);
+        }
+
+        .food-card:hover .food-img {
+            transform: scale(1.05);
+        }
+
+        .food-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Menu tabs */
+        .menu-tab {
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .menu-tab:hover { color: white; background: rgba(255, 255, 255, 0.05); }
+        .menu-tab.active { color: white; background: var(--accent); border-color: var(--accent); }
+
+        /* Location card */
+        .location-card {
+            background: linear-gradient(180deg, #1A1A1A 0%, #151515 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .location-card:hover { border-color: rgba(196, 30, 58, 0.5); transform: translateY(-4px); }
+
+        /* Gallery grid */
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* Floating elements */
+        .float { animation: float 6s ease-in-out infinite; }
+        .float-delay { animation: float 6s ease-in-out infinite; animation-delay: 2s; }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: white; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Price tag */
+        .price-tag {
+            background: linear-gradient(135deg, #C41E3A 0%, #9A1831 100%);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Feature icon */
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.2) 0%, rgba(196, 30, 58, 0.05) 100%);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: #0A0A0A;
+            border-left: 1px solid var(--border);
+            z-index: 100;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 80px 32px;
+        }
+        .mobile-menu.open { right: 0; }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .mobile-overlay.open { opacity: 1; visibility: visible; }
+
+        /* Focus states */
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .star { color: #D4A853; }
+        
+        /* Testimonial */
+        .testimonial-card {
+            background: linear-gradient(180deg, #1A1A1A 0%, #151515 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b6983b4a-52e4-4779-864b-a23ffa1c487a.jpg?auth_key=1873311739-550ed2765cfe4ea3981fb24fd8bb1cba-0-2e7af9be458497695ad9176e8a9952f8" alt="GRIDDLE Logo" class="h-12 w-auto rounded bg-white/10 p-1">
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#menu" class="nav-link">Menu</a>
+                    <a href="#locations" class="nav-link">Locations</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <button class="btn-primary">Order Now</button>
+                </div>
+                <button class="lg:hidden p-2" id="menuBtn" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="absolute top-6 right-6 p-2" id="closeMenu" aria-label="Close menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <div class="flex flex-col gap-6">
+            <a href="#about" class="text-lg font-medium hover:text-griddle-red transition-colors">About</a>
+            <a href="#menu" class="text-lg font-medium hover:text-griddle-red transition-colors">Menu</a>
+            <a href="#locations" class="text-lg font-medium hover:text-griddle-red transition-colors">Locations</a>
+            <a href="#gallery" class="text-lg font-medium hover:text-griddle-red transition-colors">Gallery</a>
+            <button class="btn-primary mt-4">Order Now</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen hero-bg relative flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-griddle-black/80 via-transparent to-griddle-black"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <p class="text-griddle-red font-medium tracking-widest text-sm mb-4 reveal stagger-1">WELCOME TO GRIDDLE</p>
+                    <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl text-white mb-6 reveal stagger-2" style="line-height: 1;">
+                        GRIDDLE
+                    </h1>
+                    <p class="font-display text-3xl sm:text-4xl text-griddle-cream mb-4 reveal stagger-3">
+                        Asian Comfort Food Done Right
+                    </p>
+                    <p class="text-griddle-muted text-lg mb-2 reveal stagger-4">
+                        ঢাকার অন্যতম trending Asian food destination।
+                    </p>
+                    <p class="text-griddle-muted text-base mb-8 reveal stagger-4">
+                        Rice bowls, ramen, dumplings, pasta & more.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal stagger-5">
+                        <button class="btn-primary">View Menu</button>
+                        <button class="btn-secondary">Order Now</button>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual - Floating Image -->
+                <div class="relative reveal stagger-6 hidden lg:block">
+                    <div class="relative w-full max-w-md mx-auto">
+                        <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Delicious Ramen Bowl" 
+                             class="rounded-2xl shadow-2xl float border border-griddle-border">
+                        
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-griddle-red text-white px-6 py-3 rounded-lg shadow-2xl float-delay border border-griddle-redDark">
+                            <p class="text-xs font-medium tracking-wide">STARTING FROM</p>
+                            <p class="font-display text-3xl">190 BDT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+                <div class="w-1 h-2 bg-white/50 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-griddle-dark relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-griddle-border to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal-left">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Restaurant Interior" 
+                         class="rounded-2xl shadow-xl w-full h-auto object-cover aspect-[4/5]">
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-griddle-red/10 rounded-2xl -z-10"></div>
+                </div>
+                
+                <!-- Content Side -->
+                <div class="reveal-right">
+                    <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">OUR STORY</p>
+                    <h2 class="font-display text-5xl sm:text-6xl text-white mb-6">Authentic Asian Flavors, Modern Twist</h2>
+                    <p class="text-griddle-muted text-lg mb-4">
+                        Griddle brings together Asian comfort food and modern street flavors. From rice bowls to ramen, every dish is crafted to deliver bold taste and satisfying portions.
+                    </p>
+                    <p class="text-griddle-cream text-lg mb-8 font-medium">
+                        Griddle শুধু খাবার না — এটা একটা experience.
+                    </p>
+                    
+                    <!-- Features -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="feature-icon flex-shrink-0">
+                                <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Premium Ingredients</h4>
+                                <p class="text-sm text-griddle-muted">Quality you can taste in every bite</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="feature-icon flex-shrink-0">
+                                <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Freshly Cooked</h4>
+                                <p class="text-sm text-griddle-muted">Made fresh when you order</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="feature-icon flex-shrink-0">
+                                <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Fast Service</h4>
+                                <p class="text-sm text-griddle-muted">Quick without compromising quality</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="feature-icon flex-shrink-0">
+                                <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Cozy Dining</h4>
+                                <p class="text-sm text-griddle-muted">Modern ambiance, warm vibes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rice Bowl Promotion -->
+    <section class="bg-griddle-black relative overflow-hidden py-20">
+        <div class="absolute inset-0 bg-gradient-to-r from-griddle-red/10 via-transparent to-griddle-black"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left reveal">
+                    <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">LIMITED TIME OFFER</p>
+                    <h2 class="font-display text-7xl sm:text-8xl text-white mb-4">
+                        Rice Bowl
+                    </h2>
+                    <div class="inline-block bg-griddle-red text-white px-8 py-4 rounded-lg mb-6 shadow-lg">
+                        <p class="font-display text-5xl">@190 BDT</p>
+                    </div>
+                    <p class="text-griddle-muted text-lg mb-8 max-w-md mx-auto lg:mx-0">
+                        Delicious Asian-style rice bowls starting from just 190 BDT. Your favorite flavors at an unbeatable price.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+                        <span class="px-4 py-2 bg-griddle-card border border-griddle-border rounded-full text-sm text-white">Sweet & Sour Chicken</span>
+                        <span class="px-4 py-2 bg-griddle-card border border-griddle-border rounded-full text-sm text-white">Chicken Chilli Onion</span>
+                        <span class="px-4 py-2 bg-griddle-card border border-griddle-border rounded-full text-sm text-white">Bang Bang Chicken</span>
+                        <span class="px-4 py-2 bg-griddle-card border border-griddle-border rounded-full text-sm text-white">Manchurian Chicken</span>
+                    </div>
+                    
+                    <button class="btn-primary">Order Now</button>
+                </div>
+                
+                <!-- Visual -->
+                <div class="relative reveal stagger-3">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="overflow-hidden rounded-xl border border-griddle-border">
+                            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Rice Bowl" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="overflow-hidden rounded-xl border border-griddle-border mt-8">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Healthy Bowl" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="overflow-hidden rounded-xl border border-griddle-border -mt-8">
+                            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Chicken Rice" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="overflow-hidden rounded-xl border border-griddle-border">
+                            <img src="https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Asian Food" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-griddle-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">EXPLORE</p>
+                <h2 class="font-display text-6xl sm:text-7xl text-white mb-4">Our Menu</h2>
+                <p class="text-griddle-muted max-w-2xl mx-auto">
+                    From quick bites to signature dishes, explore our full range of Asian fusion favorites.
+                </p>
+            </div>
+            
+            <!-- Menu Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 reveal overflow-x-auto pb-4">
+                <button class="menu-tab active" data-category="quick-bites">Quick Bites</button>
+                <button class="menu-tab" data-category="pasta">Pasta</button>
+                <button class="menu-tab" data-category="dumplings">Dumplings</button>
+                <button class="menu-tab" data-category="rice-box">Rice Box</button>
+                <button class="menu-tab" data-category="meat-box">Meat Box</button>
+                <button class="menu-tab" data-category="ramen">Ramen</button>
+                <button class="menu-tab" data-category="rice-bowls">Rice Bowls</button>
+                <button class="menu-tab" data-category="signature">Signature</button>
+                <button class="menu-tab" data-category="drinks">Drinks</button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Items populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="py-24 bg-griddle-dark relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-griddle-border to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">VISIT US</p>
+                <h2 class="font-display text-6xl sm:text-7xl text-white mb-4">Find a Griddle Near You</h2>
+                <p class="text-griddle-muted max-w-2xl mx-auto">
+                    Three convenient locations across Dhaka. Find your nearest Griddle today.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Dhanmondi -->
+                <div class="location-card reveal stagger-1">
+                    <div class="w-12 h-12 rounded-lg bg-griddle-red/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">DHANMONDI</h3>
+                    <p class="text-griddle-muted mb-4">
+                        Road 16 (Old 27), House 19<br>
+                        Beside Hotcake
+                    </p>
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 text-griddle-red hover:text-griddle-redLight transition-colors">
+                        <span class="text-sm font-medium">View on Map</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- Badda -->
+                <div class="location-card reveal stagger-2">
+                    <div class="w-12 h-12 rounded-lg bg-griddle-red/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">BADDA</h3>
+                    <p class="text-griddle-muted mb-4">
+                        Century Centre<br>
+                        Beside BRAC Permanent Campus
+                    </p>
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 text-griddle-red hover:text-griddle-redLight transition-colors">
+                        <span class="text-sm font-medium">View on Map</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- Mirpur -->
+                <div class="location-card reveal stagger-3">
+                    <div class="w-12 h-12 rounded-lg bg-griddle-red/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-griddle-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">MIRPUR</h3>
+                    <p class="text-griddle-muted mb-4">
+                        Mirpur Section 2, Block A<br>
+                        Opposite Dhaka Commerce College
+                    </p>
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 text-griddle-red hover:text-griddle-redLight transition-colors">
+                        <span class="text-sm font-medium">View on Map</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-griddle-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">GALLERY</p>
+                <h2 class="font-display text-6xl sm:text-7xl text-white mb-4">Food Moments</h2>
+                <p class="text-griddle-muted max-w-2xl mx-auto">
+                    A glimpse into the Griddle experience. Real food, real moments.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ramen">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dumplings">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Rice Bowl">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pasta">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Drinks">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Noodles">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Healthy Food">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pizza">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-griddle-dark relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-griddle-border to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-griddle-red font-medium tracking-widest text-sm mb-4">TESTIMONIALS</p>
+                <h2 class="font-display text-6xl sm:text-7xl text-white mb-4">What People Say</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card reveal stagger-1">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white text-lg mb-4">"Best rice bowls in Dhaka! The flavors are incredible and portions are generous."</p>
+                    <p class="text-griddle-muted text-sm">— Rahim Ahmed</p>
+                </div>
+                
+                <div class="testimonial-card reveal stagger-2">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white text-lg mb-4">"Ramen was amazing, definitely coming back. The ambiance is perfect for hanging out!"</p>
+                    <p class="text-griddle-muted text-sm">— Sadia Rahman</p>
+                </div>
+                
+                <div class="testimonial-card reveal stagger-3">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white text-lg mb-4">"Finally a place that serves proper Asian fusion food in Dhaka. The dumplings are to die for!"</p>
+                    <p class="text-griddle-muted text-sm">— Karim Hassan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-griddle-black relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-griddle-red/10 to-transparent"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="font-display text-6xl sm:text-7xl lg:text-8xl text-white mb-6">Hungry Yet?</h2>
+            <p class="text-griddle-muted text-xl mb-8 max-w-2xl mx-auto">
+                Order your favorite Griddle dishes today. Available for dine-in, takeaway, and delivery.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary">Order Now</button>
+                <button class="btn-secondary">View Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-griddle-dark border-t border-griddle-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <!-- Logo & Info -->
+                <div>
+                    <img src="https://z-cdn-media.chatglm.cn/files/b6983b4a-52e4-4779-864b-a23ffa1c487a.jpg?auth_key=1873311739-550ed2765cfe4ea3981fb24fd8bb1cba-0-2e7af9be458497695ad9176e8a9952f8" alt="GRIDDLE" class="h-16 w-auto mb-6 rounded bg-white/10 p-1">
+                    <p class="text-griddle-muted text-sm mb-4">
+                        Asian Comfort Food Done Right.<br>
+                        Rice bowls, ramen, dumplings & more.
+                    </p>
+                    <p class="text-griddle-muted text-sm">
+                        ঢাকার অন্যতম trending Asian food destination।
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-xl text-white mb-6">Quick Links</h4>
+                    <div class="flex flex-col gap-3">
+                        <a href="#about" class="text-griddle-muted hover:text-white transition-colors text-sm">About Us</a>
+                        <a href="#menu" class="text-griddle-muted hover:text-white transition-colors text-sm">Menu</a>
+                        <a href="#locations" class="text-griddle-muted hover:text-white transition-colors text-sm">Locations</a>
+                        <a href="#gallery" class="text-griddle-muted hover:text-white transition-colors text-sm">Gallery</a>
+                    </div>
+                </div>
+                
+                <!-- Social -->
+                <div>
+                    <h4 class="font-display text-xl text-white mb-6">Connect With Us</h4>
+                    <div class="flex gap-4 mb-6">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-griddle-card border border-griddle-border flex items-center justify-center hover:border-griddle-red transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-griddle-card border border-griddle-border flex items-center justify-center hover:border-griddle-red transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-griddle-muted text-sm">Follow us for updates and offers!</p>
+                </div>
+            </div>
+            
+            <div class="h-px bg-griddle-border mb-8"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-griddle-muted text-sm">© 2024 Griddle — All Rights Reserved</p>
+                <p class="text-griddle-muted text-xs">Designed with passion for great food</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data with Images
+        const menuData = {
+            'quick-bites': [
+                { name: 'Garlic Loaded Fries', price: 220, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Bangkok Fried Chicken (4 pcs)', price: 280, img: 'https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Fish Sticks (5 pcs)', price: 250, img: 'https://images.unsplash.com/photo-1580177467705-75c8b7615078?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Cheese Fingers (4 pcs)', price: 250, img: 'https://images.unsplash.com/photo-1562967916-eb82221dfb92?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Gochujang Wings (4 pcs)', price: 250, img: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Shrimp Roll (6 pcs)', price: 200, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'pasta': [
+                { name: 'Creamy Mushroom & Chicken Pasta', price: 450, img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Pasta Lasagna', price: 350, img: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Mexican Baked Pasta', price: 395, img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Naga Baked Pasta', price: 395, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Pasta Basta', price: 395, img: 'https://images.unsplash.com/photo-1556761223-4c4282c73f77?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Oregano Baked Pasta', price: 395, img: 'https://images.unsplash.com/photo-1587740908075-9e245070dfaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'dumplings': [
+                { name: 'Dumpling in Lemon Pepper', price: 250, img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Dumpling in Chilli Oil', price: 280, img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Prawn Rangoon', price: 280, img: 'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'rice-box': [
+                { name: 'Pop Chicken Rice Box', price: 240, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Soy Glazed Chicken Rice Box', price: 240, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Bangkok Chicken Rice Box', price: 250, img: 'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'meat-box': [
+                { name: 'Loaded Sausage', price: 250, img: 'https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Loaded Chicken', price: 280, img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Smokey BBQ Chicken', price: 320, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'ramen': [
+                { name: 'Spicy Chicken Ramen', price: 400, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Dumpling Ramen (Chicken)', price: 420, img: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Katsu Ramen', price: 450, img: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Cream of Mushroom Soup', price: 450, img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Noodle Soup', price: 300, img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Thick Thai Soup', price: 250, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'rice-bowls': [
+                { name: 'Black Pepper Chicken', price: 330, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken & Mushroom', price: 330, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Mongolian Chicken', price: 330, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Sizzling', price: 330, img: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Nanban', price: 380, img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Katsu Chicken', price: 380, img: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Cashewnut Chicken', price: 380, img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Fiery Prawn', price: 380, img: 'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'signature': [
+                { name: 'Mexican Chicken', price: 575, img: 'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Cheesy Grilled Chicken', price: 575, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'BBQ Chicken', price: 575, img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Teriyaki Chicken', price: 575, img: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Stuffed Chicken', price: 575, img: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Chicken Steak', price: 575, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ],
+            'drinks': [
+                { name: 'Cold Coffee', price: 120, img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Nescafe Milo', price: 150, img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Virgin Mojito', price: 120, img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Green Apple Soda', price: 200, img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Lychee Mojito', price: 200, img: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Fountain Drink Regular', price: 60, img: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+                { name: 'Fountain Drink Large', price: 80, img: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' }
+            ]
+        };
+
+        let currentCategory = 'quick-bites';
+        const menuGrid = document.getElementById('menuGrid');
+        const menuTabs = document.querySelectorAll('.menu-tab');
+
+        function renderMenu(category) {
+            const items = menuData[category] || [];
+            menuGrid.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'food-card reveal';
+                card.style.transitionDelay = `${index * 0.05}s`;
+                
+                card.innerHTML = `
+                    <div class="overflow-hidden">
+                        <img src="${item.img}" alt="${item.name}" class="food-img">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-white text-lg mb-2">${item.name}</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="price-tag">${item.price} BDT</span>
+                            <button class="w-8 h-8 rounded-full bg-griddle-red/20 flex items-center justify-center hover:bg-griddle-red transition-colors" aria-label="Add to cart">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                menuGrid.appendChild(card);
+            });
+            
+            // Trigger reveal animations
+            setTimeout(() => {
+                document.querySelectorAll('#menuGrid .reveal').forEach(el => {
+                    el.classList.add('active');
+                });
+            }, 50);
+        }
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                menuTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCategory = tab.dataset.category;
+                renderMenu(currentCategory);
+            });
+        });
+
+        renderMenu(currentCategory);
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(42, 42, 42, 0.5)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function toggleMobileMenu(open) {
+            mobileMenu.classList.toggle('open', open);
+            mobileOverlay.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        menuBtn.addEventListener('click', () => toggleMobileMenu(true));
+        closeMenu.addEventListener('click', () => toggleMobileMenu(false));
+        mobileOverlay.addEventListener('click', () => toggleMobileMenu(false));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Initial animations
+        setTimeout(() => {
+            document.querySelectorAll('.hero-bg .reveal').forEach(el => el.classList.add('active'));
+        }, 100);
+    </script>
+</body>
+</html>
